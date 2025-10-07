@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pyscee — White Hat Dark Lab</title>
+  <style>
+    /* Reset */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background: radial-gradient(ellipse at top left, #071020 0%, #000000 45%);
+      color:#bfe8ff;
+      font-family: "Fira Code", "Source Code Pro", monospace;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:24px;
+      display:flex;align-items:flex-start;justify-content:center;
+    }
+
+    .container{width:100%;max-width:1100px}
+
+    header{
+      display:flex;align-items:center;gap:16px;margin-bottom:18px
+    }
+
+    .logo{
+      width:64px;height:64px;border-radius:8px;background:linear-gradient(135deg,#00d0ff,#0066ff);
+      display:flex;align-items:center;justify-content:center;color:#00213a;font-weight:700;font-size:20px
+    }
+
+    h1{font-size:20px}
+    p.lead{color:#9fd7ff;font-size:13px}
+
+    main{display:grid;grid-template-columns:1fr 420px;gap:18px}
+
+    /* Left card */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04);padding:18px;border-radius:12px;box-shadow:0 6px 30px rgba(0,0,0,0.6)}
+
+    .terminal{
+      background:#00121a;border-radius:8px;padding:12px;height:360px;overflow:auto;border:1px solid rgba(255,255,255,0.03);position:relative
+    }
+
+    .prompt-line{display:flex;gap:8px;color:#70e0a3;font-size:13px}
+    .prompt-line .prefix{color:#66d0ff}
+
+    .typed{color:#fff}
+
+    .controls{display:flex;gap:8px;margin-top:10px}
+    .btn{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;cursor:pointer;font-family:inherit}
+    .btn.primary{background:linear-gradient(90deg,#0066ff,#00d0ff);color:#00121a;border:none}
+
+    /* Right column */
+    .sidebar h3{margin-bottom:8px}
+    .lesson{background:linear-gradient(180deg, rgba(0,0,0,0.18), rgba(0,0,0,0.12));padding:12px;border-radius:8px;margin-bottom:10px;border:1px dashed rgba(255,255,255,0.03)}
+    .lesson small{display:block;color:#9fd7ff;margin-top:6px}
+
+    footer{margin-top:12px;color:#88cfff;font-size:13px}
+
+    /* Matrix rain backdrop */
+    .matrix{position:fixed;right:12px;top:12px;opacity:.06;font-family:monospace;pointer-events:none}
+
+    /* Responsive */
+    @media (max-width:920px){main{grid-template-columns:1fr} .sidebar{order:2}}
+
+  </style>
+</head>
+<body>
+  <div class="matrix" aria-hidden>
+    <pre>01010100111010110010100110010101
+10100101001100101001010011001010
+00110010100101100101001011001010</pre>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="logo">pyscee</div>
+      <div>
+        <h1>pyscee — White Hat Dark Lab <span class="badge">white‑hat</span></h1>
+        <p class="lead">Tampilan "hacker" untuk edukasi. Tidak ada exploit atau instruksi merugikan — hanya simulasi, konsep, dan praktik etis.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Simulated Terminal</h2>
+        <p style="color:#9fd7ff;font-size:13px;margin-top:6px">Coba ketik perintah edukasi di bawah ini: <code>help</code>, <code>about</code>, <code>lessons</code>, <code>quiz</code>.</p>
+
+        <div id="terminal" class="terminal" role="log" aria-live="polite">
+          <div class="prompt-line"><span class="prefix">pyscee@darklab</span><span>&gt;</span><span class="typed">Selamat datang — ketik <strong>help</strong> untuk memulai.</span></div>
+        </div>
+
+        <div class="controls">
+          <input id="cmd" placeholder="ketik perintah, lalu tekan Enter" style="flex:1;padding:8px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.04);color:inherit;font-family:inherit" />
+          <button id="run" class="btn primary">Jalankan</button>
+          <button id="clear" class="btn">Bersihkan</button>
+        </div>
+
+        <div style="margin-top:12px;color:#9fd7ff;font-size:13px">Catatan: semua perintah di sini adalah simulasi — tidak ada yang mengakses jaringan atau sistem lain.</div>
+      </section>
+
+      <aside class="card sidebar">
+        <h3>Modul Cepat</h3>
+        <div class="lesson">
+          <strong>Etika White Hat</strong>
+          <small>Pelajari mengapa izin, transparansi, dan tujuan perbaikan adalah kunci.</small>
+        </div>
+        <div class="lesson">
+          <strong>Konsep Keamanan</strong>
+          <small>Konsep seperti enkripsi, autentikasi, kerentanan &amp; mitigasi.</small>
+        </div>
+        <div class="lesson">
+          <strong>Alat Simulasi</strong>
+          <small>Mengenal lingkungan lab aman (VM, containers, sandbox).</small>
+        </div>
+
+        <h3 style="margin-top:12px">Mulai Cepat</h3>
+        <ol style="padding-left:16px;color:#aee8ff">
+          <li>Buka file <code>index.html</code> di browser (double-click).</li>
+          <li>Coba <code>help</code> di terminal simulasi.</li>
+          <li>Ikuti modul dan quiz untuk menguji pemahaman.</li>
+        </ol>
+
+        <footer>
+          <div style="margin-top:8px">Lisensi: Konten ini untuk tujuan pendidikan. Hormati hukum dan privasi orang lain.</div>
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    // Simple simulated terminal logic (safe, no network access)
+    (function(){
+      const terminal = document.getElementById('terminal');
+      const input = document.getElementById('cmd');
+      const run = document.getElementById('run');
+      const clear = document.getElementById('clear');
+
+      function appendLine(text, cls){
+        const el = document.createElement('div');
+        el.className = cls || 'prompt-line';
+        el.innerHTML = '<span class="prefix">pyscee@darklab</span><span>&gt;</span><span class="typed">' + escapeHtml(text) + '</span>';
+        terminal.appendChild(el);
+        terminal.scrollTop = terminal.scrollHeight;
+      }
+
+      function escapeHtml(s){
+        return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      }
+
+      function runCommand(cmdRaw){
+        const cmd = (cmdRaw||'').trim().toLowerCase();
+        if(!cmd) return;
+        appendLine(cmdRaw);
+
+        if(cmd === 'help'){
+          appendLine('Perintah tersedia: help, about, lessons, quiz, ethics, resources, clear');
+        } else if(cmd === 'about'){
+          appendLine('pyscee — White Hat Dark Lab — simulasi tampilan "hacker" untuk pendidikan. Tidak ada perintah berbahaya.');
+        } else if(cmd === 'lessons'){
+          appendLine('Modul:\n1) Etika White Hat\n2) Konsep Dasar Keamanan\n3) Lab Aman (VM & container)\nKetik: lessons 1 (atau 2 / 3) untuk detail.');
+        } else if(/^lessons \d$/.test(cmd)){
+          const n = cmd.split(' ')[1];
+          if(n==='1') appendLine('Etika White Hat:\n- Selalu minta izin sebelum menguji\n- Laporkan temuan kepada pemilik\n- Jangan memanfaatkan kelemahan untuk keuntungan pribadi');
+          if(n==='2') appendLine('Konsep Dasar:\n- Enkripsi: melindungi data\n- Autentikasi: memverifikasi identitas\n- Patch: memperbaiki kerentanan');
+          if(n==='3') appendLine('Lab Aman:\n- Gunakan VM / container terisolasi\n- Jangan hubungkan lab ke jaringan publik kecuali diperlukan');
+        } else if(cmd === 'quiz'){
+          appendLine('Quiz singkat:\nQ1: Apa langkah pertama sebelum melakukan uji keamanan?\nA) Langsung coba exploit\nB) Minta izin dan buat lingkup\nC) Publikasi hasil terlebih dahulu\n(Tulis jawaban: quiz 1 b)');
+        } else if(/^quiz \d [abc]$/.test(cmd)){
+          appendLine('Terima kasih — jawaban Anda dicatat (simulasi). Nilai akan muncul di modul latihan.');
+        } else if(cmd === 'ethics'){
+          appendLine('Etika inti: izin, keterbukaan, tujuan perbaikan, dan tidak merugikan pihak lain.');
+        } else if(cmd === 'resources'){
+          appendLine('Sumber belajar: buku keamanan, kursus lab legal, komunitas etis, dan dokumentasi resmi software.');
+        } else if(cmd === 'clear'){
+          terminal.innerHTML = '';
+          appendLine('Terminal dibersihkan. Ketik help untuk mulai.');
+        } else {
+          appendLine('Perintah tidak dikenali — ketik help untuk daftar perintah.');
+        }
+      }
+
+      run.addEventListener('click', ()=>{ runCommand(input.value); input.value=''; input.focus(); });
+      clear.addEventListener('click', ()=>{ terminal.innerHTML=''; appendLine('Terminal dibersihkan. Ketik help untuk mulai.'); });
+      input.addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ runCommand(input.value); input.value=''; } });
+
+      // initial
+      terminal.innerHTML=''; appendLine('Selamat datang — ketik <strong>help</strong> untuk memulai.');
+    })();
+  </script>
+</body>
+</html>
